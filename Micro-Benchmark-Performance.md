@@ -1,0 +1,1 @@
+![Micro Benchmarks Results](https://raw.githubusercontent.com/wiki/hyrise-mp-22-23/hyrise/img/micro-benchmark-results.png)
