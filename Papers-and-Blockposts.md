@@ -26,3 +26,10 @@
 * write occupies a flash chip 10 times longer than read
   * read after write has significant latency
 
+### Out-Of-Place Writes
+
+### Garbage Collection
+
+### Write Amplification and Overprovisioning
+
+### Summary
