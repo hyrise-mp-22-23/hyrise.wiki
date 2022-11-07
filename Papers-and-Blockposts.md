@@ -6,6 +6,7 @@
 ### Drives not Disks
 * don't think of SSDs as fast disks
 * no moving head -> random read 100 times faster
+  * 10 ms vs 100us
 
 ### Parallelism
 * hard disks have one disk head -> well for sequential accesses
@@ -14,3 +15,14 @@
     * schedule hundreds of random IO requests concurrently to keep all flash chips busy
     * use multithreading or asynchronous IO
   * SSDs achieve almost the full bandwidth with random page reads
+
+### Writing
+* high bandwidth because multiple are flash chips accessed concurrently
+* writes 10 times slower than reads
+  * 100us vs 1ms
+* writes cahed in RAM
+  * need to call sync/flush
+  * doesn't do anything in datacenters because of USPs
+* write occupies a flash chip 10 times longer than read
+  * read after write has significant latency
+
