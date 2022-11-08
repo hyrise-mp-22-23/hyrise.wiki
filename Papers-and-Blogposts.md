@@ -25,6 +25,17 @@
   * read after write has significant latency
 
 ## Out-Of-Place Writes
+* SSD blocks consist of hundreds of pages
+* NAND flash pages can't be overritten
+  * append only
+  * page updates are written to new location, old page is invalidated
+    * logical and physical page adresses decoupled
+    * mapping table stored on ssd, Flash Translation Layer (FTL)
+| Block 0 | gsd |   |   |   |
+|---|-----|---|---|---|
+|   | fdg |   |   |   |
+|   |     |   |   |   |
+|   |     |   |   |   |
 
 ## Garbage Collection
 
