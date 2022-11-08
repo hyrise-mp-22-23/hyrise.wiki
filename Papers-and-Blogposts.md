@@ -33,6 +33,10 @@
     * mapping table stored on ssd, Flash Translation Layer (FTL)
 
 ## Garbage Collection
+* Because of out-of-place writes SSD will run out of free blocks
+  * space of old/invalidated pages must be reclaimed
+  * whole block gets erased, valid pages are copied back to block
+
 
 ## Write Amplification and Overprovisioning
 
