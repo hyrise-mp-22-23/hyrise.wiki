@@ -1,4 +1,4 @@
-# What Every Programmer Should Know
+# What Every Programmer Should Know About SSDs
 [(link)](http://databasearchitects.blogspot.com/2021/06/what-every-programmer-should-know-about.html)
 
 ## Drives not Disks
