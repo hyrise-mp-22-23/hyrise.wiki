@@ -35,9 +35,19 @@
 ## Garbage Collection
 * Because of out-of-place writes SSD will run out of free blocks
   * space of old/invalidated pages must be reclaimed
-  * whole block gets erased, valid pages are copied back to block
-
+  * whole block gets erased, valid pages written back to block
 
 ## Write Amplification and Overprovisioning
+* because of grabage collection, a logial (software) write can trigger multiple physical (flash) writes
+  * ratio is called write amplification
+  * if 3 logical writes require 4 physical writes, write amplification is 1.33
+* high write amplification decreases performance and lifetime
+* random writes worse than sequential
+* higher memory usage => higher write amplification
+  * most SSDs reserve some space to ease this
+
 
 ## Summary
+* because of fast SSDs operating system I/O stack is often the performance bottleneck
+* [tutorial on coding for SSDs](https://codecapsule.com/2014/02/12/coding-for-ssds-part-1-introduction-and-table-of-contents/)
+* [experiments](https://www.cidrdb.org/cidr2020/papers/p16-haas-cidr20.pdf)
