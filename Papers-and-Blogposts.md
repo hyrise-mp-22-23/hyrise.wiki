@@ -31,11 +31,6 @@
   * page updates are written to new location, old page is invalidated
     * logical and physical page adresses decoupled
     * mapping table stored on ssd, Flash Translation Layer (FTL)
-| Block 0 | gsd |   |   |   |
-|---|-----|---|---|---|
-|   | fdg |   |   |   |
-|   |     |   |   |   |
-|   |     |   |   |   |
 
 ## Garbage Collection
 
