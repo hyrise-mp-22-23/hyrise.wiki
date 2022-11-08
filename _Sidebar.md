@@ -1,5 +1,5 @@
 ### Research
-* [Papers and Blogposts](PapersAndBlogposts)
+* [Papers and Blogposts](Papers-and-Blogposts)
 * [File IO Approaches](File-I-O-approaches-summary)
 
 ### Protocols
