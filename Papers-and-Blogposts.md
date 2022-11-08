@@ -1,14 +1,12 @@
-# Papers and Blogposts
-
-## What Every Programmer Should Know
+# What Every Programmer Should Know
 [(link)](http://databasearchitects.blogspot.com/2021/06/what-every-programmer-should-know-about.html)
 
-### Drives not Disks
+## Drives not Disks
 * don't think of SSDs as fast disks
 * no moving head -> random read 100 times faster
   * 10 ms vs 100us
 
-### Parallelism
+## Parallelism
 * hard disks have one disk head -> well for sequential accesses
 * SSD has dozens or hundreds flash chips which can be accesses concurrently
   * SSD stripe files across the chips at page granularity
@@ -16,7 +14,7 @@
     * use multithreading or asynchronous IO
   * SSDs achieve almost the full bandwidth with random page reads
 
-### Writing
+## Writing
 * high bandwidth because multiple are flash chips accessed concurrently
 * writes 10 times slower than reads
   * 100us vs 1ms
@@ -26,7 +24,7 @@
 * write occupies a flash chip 10 times longer than read
   * read after write has significant latency
 
-### Out-Of-Place Writes
+## Out-Of-Place Writes
 * SSD blocks consist of hundreds of pages
 * NAND flash pages can't be overritten
   * append only
@@ -34,12 +32,12 @@
     * logical and physical page adresses decoupled
     * mapping table stored on ssd, Flash Translation Layer (FTL)
 
-### Garbage Collection
+## Garbage Collection
 * Because of out-of-place writes SSD will run out of free blocks
   * space of old/invalidated pages must be reclaimed
   * whole block gets erased, valid pages written back to block
 
-### Write Amplification and Overprovisioning
+## Write Amplification and Overprovisioning
 * because of grabage collection, a logial (software) write can trigger multiple physical (flash) writes
   * ratio is called write amplification
   * if 3 logical writes require 4 physical writes, write amplification is 1.33
@@ -48,13 +46,12 @@
 * higher memory usage => higher write amplification
   * most SSDs reserve some space to ease this
 
-
-### Summary
+## Summary
 * because of fast SSDs operating system I/O stack is often the performance bottleneck
 * [tutorial on coding for SSDs](https://codecapsule.com/2014/02/12/coding-for-ssds-part-1-introduction-and-table-of-contents/)
 * [experiments](https://www.cidrdb.org/cidr2020/papers/p16-haas-cidr20.pdf)
 
-## Why mmap is faster than system calls
+# Why mmap is faster than system calls
 [(link)](https://sasha-f.medium.com/why-mmap-is-faster-than-system-calls-24718e75ab37)
 
 * quick background on OS, system calls, buffers, IO etc.
