@@ -53,8 +53,7 @@
 * [experiments](https://www.cidrdb.org/cidr2020/papers/p16-haas-cidr20.pdf)
 
 # Why mmap is faster than system calls
-[link](https://sasha-f.medium.com/why-mmap-is-faster-than-system-calls-24718e75ab37)
-
+[(link)](https://sasha-f.medium.com/why-mmap-is-faster-than-system-calls-24718e75ab37)
 * quick background on OS, system calls, buffers, IO etc.
 * lists reasons why mmap() should be faster
   * no page faults when reaccessing data
