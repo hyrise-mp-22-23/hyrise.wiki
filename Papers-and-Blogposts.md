@@ -51,3 +51,16 @@
 * because of fast SSDs operating system I/O stack is often the performance bottleneck
 * [tutorial on coding for SSDs](https://codecapsule.com/2014/02/12/coding-for-ssds-part-1-introduction-and-table-of-contents/)
 * [experiments](https://www.cidrdb.org/cidr2020/papers/p16-haas-cidr20.pdf)
+
+# Why mmap is faster than system calls
+[link](https://sasha-f.medium.com/why-mmap-is-faster-than-system-calls-24718e75ab37)
+
+* quick background on OS, system calls, buffers, IO etc.
+* lists reasons why mmap() should be faster
+  * no page faults when reaccessing data
+  * no additional memory copy necessary when data is in mapped memory
+* did experiments comparing syscall and mmap
+* mmap is way faster
+* explains this behavior comparing CPU operations
+* mentions fater (AVX/SIMD) copy function used by mmap() as main reason
+* [source](https://github.com/fedorova/pm)
