@@ -3,4 +3,4 @@
 * [File IO Approaches](File-I-O-approaches-summary)
 
 ### Protocols
-[Meeting Protocols](Protocols)
+* [Meeting Protocols](Protocols)
