@@ -63,3 +63,17 @@
 * explains this behavior comparing CPU operations
 * mentions fater (AVX/SIMD) copy function used by mmap() as main reason
 * [source](https://github.com/fedorova/pm)
+
+# Are you sure you want to use MMAP in your database management system?
+[(link)](https://databasearchitects.blogspot.com/2022/01/are-you-sure-you-want-to-use-mmap-in.html?m=1)
+
+* blog post from one of the authors
+* not really something new
+* mentions OS evolution has fallen behind hardware
+* admits OS controlled IO has some advantages
+  * no overhead when a page is mapped
+* mentions pointer swizzling as an fast alternatives
+  * done by LeanStore and Umbra
+  * difficult to implement
+  * supports only tree-like data structures
+* there should be a mmap-like interface with more control and better performance
