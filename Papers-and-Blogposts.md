@@ -104,3 +104,15 @@
 * page table contention was a [OS bug](https://ravendb.net/articles/production-postmortem-the-guinness-record-for-page-faults-high-cpu) which is now fixed
   * single threaded page eviction happens rarely because pages rarely get dirty
   * TLB rarely occours because we have much RAM and time spend on working with the data tops time used for I/O
+
+# More about mmap() file access
+[(link)](https://biriukov.dev/docs/page-cache/5-more-about-mmap-file-access/)
+
+* detailed information about mmap() and =S behavior
+* differentiates in minor an major page faults
+  * minor needs no disk access, data comes from page cache
+  * major creates disk IO operation
+* FADVISE_DONT_NEED can be used to tell OS which data is not needed anymore
+  * OS will decide on its own if it will evict the pages
+  * in case of memory pressure, kernel will start reclaiming memory
+  * to force page eviction, MADV_DONT_NEED is used
