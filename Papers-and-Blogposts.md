@@ -77,3 +77,30 @@
   * difficult to implement
   * supports only tree-like data structures
 * there should be a mmap-like interface with more control and better performance
+
+# re: Are You Sure You Want to Use MMAP in Your Database Management System?
+[(link)](https://ayende.com/blog/196161-C/re-are-you-sure-you-want-to-use-mmap-in-your-database-management-system)
+
+* answer from the RavenDB CEO, a database which uses mmap()
+* argues using mmap() saves a lot of time for the bigger tasks
+* points out the things the OS will take care of when using mmap()
+  * including tracking of dirty pages
+* doing everything manually is also a difficult task
+* using fio to benchmark a buffer pool is pretty irrelevant
+* a buffer pool also brings great overhead
+  * atomic reference counting can have extremely [high costs](https://pkolaczk.github.io/server-slower-than-a-laptop/)
+* database data access is not random in practice
+* transaction savety is also a matter when using buffer pools
+  * RavenDB modifeies pages outside the mapped memory not because of it but MVCC
+  * a single writer like in LMDB is pretty common in embedded databases
+* I/O stalls are the biggest issue when using mmap()
+  * other asynchronous I/O is also occasionally blocking, io_uring is better
+  * it's possible to tell mmap() which memory is interesting, using madvise(WILL_NEED)
+  * overhead can be the same when allocation directly
+* RavenDB ofc does error handling
+  * validates data on first access
+  * when using read() there is also no guarantee the data is not from a cache
+  * when dealing with I/O errors, crash and restore is the only answer
+* page table contention was a [OS bug](https://ravendb.net/articles/production-postmortem-the-guinness-record-for-page-faults-high-cpu) which is now fixed
+  * single threaded page eviction happens rarely because pages rarely get dirty
+  * TLB rarely occours because we have much RAM and time spend on working with the data tops time used for I/O
