@@ -112,47 +112,42 @@
         - dabei die summe prüfen
 
 ## Protokoll Weekly 14.11.22
-- random read benchmark
-	- mmap müsste schneller sein weil irgendwann ganzes file im ram liegt
+- Random-Read-Benchmark:
+	- mmap() müsste schneller sein weil irgendwann das ganze File im RAM liegt
 	- map_private deutlich schneller als map_shared
-	- unser throughput ist größer als single-threaded möglich
-		- vermutlich umrechnungsfehler im benchmark
-		- Caching als Ursache ausschließen -> data größer als memory benchmarken
-- Meiste mmap() alternativen wegen notwendigen Kernel-Eingriffen ungeeignete
-	- UMap() Ausnahme
-	- Wird derzeit in Hyrise eingesetzt
-	- Polymorphic Allocators
-	- Daten müssen zuerst im DRAM liegen, das dauert
-	- Nicht der weg den wir gehen wollen
-	- UMap ist MMAP Ersatz
+	- Unser Throughput ist größer als single-threaded möglich
+		- Vermutlich Umrechnungsfehler im Benchmark
+		- Caching als Ursache ausschließen -> Larger-than-Memory-Benchmark
+- Meiste mmap()-Alternativen wegen notwendiger Kernel-Eingriffe ungeeignete
+	- umap() ist eine Ausnahme
+	- Wird schon in Hyrise eingesetzt (privater Branch)
+	- Vollständiger mmap()-Ersatz
 	- Für Mac-Kompabilität könnte Weiche verwendet werden
-	- Ummap überschreibt Pagefaulthandler
-	- Man kann bestimmen wie viel Speicher verwendet wird
-	- UMAP parallelisiert besser als MMAP
-		- Sehr viel schneller
-		- Viele Threads: Kann mit der Datenbank interferieren
+	- umap() überschreibt Pagefault-Handler
+	- Verwendete Speichergröße definierbar
+	- Parallelisiert besser als mmap()
+	- Sehr viel schneller
+	- Viele Threads: Kann mit der Datenbank interferieren
 	- Benchmarks!
 - Umbra Fragen:
-	- ist Mixed Workload Database
-	- Follow up paper zu disk based mvcc
+	- Mixed Workload Database
+	- Interessantes Follow-Up-Paper zu Disk-based MVCC
 	- Umbra benutzt jit compilation
-		- super effizient, schwerer zu optiomieren, kompilierzeiten
-	- what every programmer should know about vectorized and compield querys
-		- Umbra compilt viel schneller
-	- Async IO besser parallelisierbar als sync io mit vielen threads
-	- mmap erspart und buffer manager
+		- Sehr effizient, schwerer zu optimieren, Kompilierzeiten fallen ins Gewicht
+	- _Everything You Always Wanted to Know About Compiled and Vectorized Queries But Were Afraid to Ask_
+	- Asynchrones IO ist besser parallelisierbar als synchrones IO mit vielen Threads
+	- mmap() ersetzt Buffer Manager
 - Zielsetzung
-	- Welche Persistenz,  Backups oder Big Data Queries
-		- Noch Unklar, entscheidung Dezember
-		- Reads sollen irgendwann direkt auf Platte gespeichert werden
-			- Log
-		- Derzeit wird bei zu wenig memory einfach gekillt
-	- mapping/lesen von immutable segments
-	- wenig materalisierungen
+	- Welche Persistenz für Hyrise, Backups oder Big Data Queries
+		- Noch Unklar, Entscheidung Dezember
+		- Reads sollen irgendwann direkt auf Platte gespeichert werden: Log
+		- Aktueller Stand bei ausgeschöpftem Memory: Hyrise wird gekillt
+	- mapping/lesen von immutable Segments
+	- Wenig Materalisierungen
 	- Umbra nutzt Buffer Manager für alles
 		- Auch für temporäre Daten
 	- Wir brauchen kein Random Write
-	- Mmap skaliert relativ gut bei sequentiellem read
-	- Zu viele Threads problematisch
-	- FIO für Baselines
+	- mmap() skaliert relativ gut bei sequentiellem read
+	- Zu viele Threads sind problematisch
+	- FIO soll für Baselines verwendet werden
 		- Was schafft die SSD, was schafft ein Thread
