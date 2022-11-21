@@ -151,3 +151,26 @@
 	- Zu viele Threads sind problematisch
 	- FIO soll für Baselines verwendet werden
 		- Was schafft die SSD, was schafft ein Thread
+
+## Protokoll Weekly 14.11.22
+- Team wegen Krankheit unvollständig
+- Sanity Checks in den Benchmarks
+- umap()
+  - Inzwischen inkludiert
+  - Derzeit noch verschiedene Runtimeerrors, sollten schnell beseitigt sein
+  - Unterstützt kein MAP_SHARED
+    - Wird für Hyrise voraussichtlich nicht benötigt
+  - Muss ggf. nochmal mit anderen Compilerfalgs gebaut werden
+- mmap()
+  - Erneute Diskussionen über das mmap will ruin your life Paper
+  - Zeitdimension sollte in den Benchmarks berücksichtigt werden um vollaufende Caches zu berücksichtigen
+  - TLB Probleme vor allem bei hoher Parallelität
+    - Benchmarks Multithreaded! (alle Varianten)
+    - Benchmarks mit variabler "Last"
+    - Page Cache limitieren
+    - Direkte Vergleiche zwischen mmap() und umap()
+  - Ausblick auf Implementierung an Hyrise
+    - Zuerst kann von statischem Datenset ausgegangen werden
+    - Informationen zu geänderten Daten befinden sich in MVCC-Spalten
+    - Einfachste Methode soll zum Schreiben verwendet werden
+  - An den mmap() / umap() Parametern rumspielen
