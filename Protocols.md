@@ -174,3 +174,43 @@
     - Informationen zu geänderten Daten befinden sich in MVCC-Spalten
     - Einfachste Methode soll zum Schreiben verwendet werden
   - An den mmap() / umap() Parametern rumspielen
+
+
+### Protokoll Weekly 28.11
+
+Marcel kann nicht beurteilen, warum io_uring raus ist
+
+TODO MMAP alternativen paper mäßig zusammenschreiben (nicht schön, aber okayish) - umap, mmap die 5 alternativen → kommt overleaf einladung
+→ wird basis des reports, kann auch schon related work bezwecken
+
+Problem mit io_uring:
+- umfangreich
+- komplex
+- co-routinen
+- viele verschiedene funktionen
+
+Empfehlung: Co-routinen sind zu aufwändig, lieber threads stattdessen (s. Paper, wo die verglichen wurden)
+
+TODO Schaut mal bitte, was man by aio_read in den struct alles reinpacken kann fürs threaden
+- offset, buffsize etc
+
+Recherche welche fälle mit (a?)io_uring abgedeckt wurden im vergleichspaper
+→ was unterschied zwischen den async methoden
+→ was verlieren wir, wenn io_uring nicht gebencht wird
+
+Betreuer schauen, ob Jenkins klappt vs Github actions
+Was wir bräuchten:
+- clang
+- gcc
+- clang tidy
+- linting
+
+Müssten evtl Google Benchmark weglegen, wenn es zu viel wird
+
+Priorisierung der Aufgaben
+Load dimension: 1 Thread maximal laufen lassen, reicht für load
+Time dimension: time schleife drum rum, wie lange
+
+Bei threading: Zuwachs/abfall in der Bandbreite interessant
+
+Ziel bis nächste Woche: Shootdowns, mit threads und über Zeit interessant zu sehen, Fokus auf Lesen
