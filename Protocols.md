@@ -226,12 +226,14 @@ Ziel bis nächste Woche: Shootdowns, mit threads und über Zeit interessant zu s
 - Feedback eingearbeitet
 - Benchmarkergebnisse
 
-Refactoring und Threading:
+Refactoring:
 - Threading brachte neue Komplexität
   - Refactoring wurde notwendig
 - MMap()-Benchmark separat
 - Read-Performance wurde stark verbessert
   - Verhundertfacht!
+
+Threading und Benchmarkergebnisse:
 - In-Memory-Benchmarks und mmap()-read noch nicht threaded
 - Benchmarks noch WIP
   - Teilweise merkwürdige Ergebnisse
@@ -252,3 +254,40 @@ Refactoring und Threading:
     - Testen ob Werte ggf. in Bit statt in Byte
   -> Mehr Threads bringen mehr Durchsatz, das ist gut
   - read()-Performance nimmt mit mehr Threads zunächst ab, pread() steigt die ganze Zeit
+    - Schauen wann Caches gecleart werden
+  - Mmap()-write threaded mit hoher Varianz
+    - Threading bringt keinen oder keinen positiven Impact
+    - Passt zu Veröffentlichungen die besagen dass mmap() ab 8 Threads leided
+  -> Martin fragt nach mehr write-Benchmarks
+  - Von mmap() erzielte Ergebnisse dürftig
+    - Bottleneck?
+  - Offene Fragen zum mmap() Vectorzugriff
+- Verschiedene Benchmarkansätze
+  - Gesamtzeit pro Daten vs. MB/s im Verlauf der Zeit
+- Benchmark sollen bald feature complete sein
+  - umap(), io_uring und aio müssen noch integriert werden
+  - Mehr Iterationen für Benchmarks
+  - Benchmarks auch mit 24 und 48 Threads
+  - 1 GB Filesize reicht
+- Random Benchmarks mit oder ohne Duplikate?
+  - Sollte nicht gebuffert sein
+  - Beim Lesen der gesammten Daten irgendwann zwangläufig Cachetreffer
+    -> Nur Teil der Daten zufällig lesen
+    - Dateigröße sollte irrelevant sein
+
+### Nächste Woche
+- Viele Charts
+- Microbenchmarks vorläufig abschließen
+- Schwerpunkt soll zeitah auf Hyrise verschoben werden
+  - Crotty-Benchmark weniger relevant
+- Übung bis nächste Woche:
+  - Hyrise erweitern
+  - Binary-Writer / Reader um Benchmarkdaten nicht jedes Mal neu generieren zu müssen
+    - Export value kann hilfreich sein
+  - Lesen bisher unsauber
+    - In Vector hineinschreiben / UB
+Aufgabe:
+- Segment erstellen, 23 Spalten, Integers
+- Chunk auf Festplatte dumpen, unencoded
+- Chunk wieder laden
+- Überlegungen zu Dateiformat usw. anstellen
