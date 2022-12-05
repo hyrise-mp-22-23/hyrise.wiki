@@ -214,3 +214,41 @@ Time dimension: time schleife drum rum, wie lange
 Bei threading: Zuwachs/abfall in der Bandbreite interessant
 
 Ziel bis nächste Woche: Shootdowns, mit threads und über Zeit interessant zu sehen, Fokus auf Lesen
+
+## Protokoll Weekly 05.12.22
+
+### Organisatorisches
+- Neuer Weekly Slot Montags 15:15
+
+### Letzte Woche
+- Viel Refactoring
+- Unsere Benchmarks historisch gewachsen, nun etwas auseinandergezogen
+- Feedback eingearbeitet
+- Benchmarkergebnisse
+
+Refactoring und Threading:
+- Threading brachte neue Komplexität
+  - Refactoring wurde notwendig
+- MMap()-Benchmark separat
+- Read-Performance wurde stark verbessert
+  - Verhundertfacht!
+- In-Memory-Benchmarks und mmap()-read noch nicht threaded
+- Benchmarks noch WIP
+  - Teilweise merkwürdige Ergebnisse
+  - Sehr große Varianz im threaded fileio
+    -> Testen mit wie vielen Threads die Platte voll ausgelastet ist
+    - FIO
+    - Prüfen wie viel Zeit zwischen Starts der einzelnen Threads vergeht
+    - Threads separat starten, später Arbeit zuweisen
+      - Atomic int um Anzahl fertiger Threads zu tracken
+    - Kleine Filegrößen eher weniger relevant
+  - Random access Performance viel schlechter als Sequential
+  - Throughput nach wie vor merkwürdig hoch
+    - bis zu 35 GB/s
+    - Faktor 10 zu hoch
+    -> Ohne Cache-Reset vermessen
+    - Limits setzen
+    - FIO!!
+    - Testen ob Werte ggf. in Bit statt in Byte
+  -> Mehr Threads bringen mehr Durchsatz, das ist gut
+  - read()-Performance nimmt mit mehr Threads zunächst ab, pread() steigt die ganze Zeit
