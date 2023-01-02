@@ -1,3 +1,27 @@
+## Protokoll Weekly 02.01.2022
+
+### Agenda
+
+- Benchmarks
+- Exercise
+- Infrastructure
+- Midterm Presentation
+
+### Benchmarks
+
+- io_uring
+    - Resultate wirken nicht realistisch
+    - Wie kann dieses Ergebnis mit einem Thread ergeben?
+    - Vergleich mit FIO?
+- Setup on Server
+    - keine Limitierung der CPUs nötig; **aber es ist valide genau eine CPU für die MicroBenchmarks zu nutzen**
+        - durch explizite Einschränkung mit NumaCTL kann verhindert werden, dass Threads auf anderen Nodes gespawnt werden
+        - aber eher unwahrscheinlich
+    - Einschränkung von Page Cache ist interessant
+- Async Messungen
+    - "Wie sinnvoll ist es auf die Beendigung von async Reading-Ops?"
+    - 
+
 ## Protokoll Weekly 1.11.22
 
 ### Status Quo
