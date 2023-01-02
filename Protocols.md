@@ -20,7 +20,23 @@
     - Einschränkung von Page Cache ist interessant
 - Async Messungen
     - "Wie sinnvoll ist es auf die Beendigung von async Reading-Ops?"
-    - 
+    - Marcel: **Möchte wissen, wie io_uring im Detail funktioniert, um zu wissen, ob vergleichbar.**
+- True Random Indices
+    - weniger Elemente sequentiell lesen
+
+### Exercise
+
+- Vorstellung DictionarySegments (siehe Weekly Präsentation)
+    - Hyrise-interne Datenstruktur muss angepasst werden
+- **Wie mappt man Files auf Segmente?**
+- Meta-Daten sollten am Anfang der Datei gespeichert werden
+    - evtl. andere Datei für Meta-Daten
+
+### Stefans weitere detaillierte techinsche Kommentare nachdem das Meetingzeit schon lange vorbei war
+
+- Fixed Size pro Metainformation
+    - in Präsi reinbringen
+- **Wie soll die Datei technisch aussehen?**
 
 ## Protokoll Weekly 1.11.22
 
