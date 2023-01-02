@@ -32,7 +32,7 @@
 - Meta-Daten sollten am Anfang der Datei gespeichert werden
     - evtl. andere Datei für Meta-Daten
 
-### Stefans weitere detaillierte techinsche Kommentare nachdem das Meetingzeit schon lange vorbei war
+### Stefans weitere detaillierte technische Kommentare nachdem das Meetingzeit schon lange vorbei war
 
 - Fixed Size pro Metainformation
     - in Präsi reinbringen
