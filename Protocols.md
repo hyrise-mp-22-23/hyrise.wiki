@@ -3,6 +3,10 @@
 ### Agenda
 
 - Benchmarks
+    - io_uring Messergebnisse
+    - Setup on Server
+    - Async Messungen
+    - True Random Indices
 - Exercise
 - Infrastructure
 - Midterm Presentation
