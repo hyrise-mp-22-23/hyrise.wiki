@@ -1,4 +1,4 @@
-## Protokoll Weekly 02.01.2022
+## Protokoll Weekly 02.01.2023
 
 ### Agenda
 
