@@ -7,8 +7,8 @@
     - Setup on Server
     - Async Messungen
     - True Random Indices
-- Exercise
-- Infrastructure
+- Exercise: Dictionary Implementierung
+- CI
 - Midterm Presentation
 
 ### Benchmarks
@@ -28,7 +28,7 @@
 - True Random Indices
     - weniger Elemente sequentiell lesen
 
-### Exercise
+### Exercise: Dictionary Implementierung
 
 - Vorstellung DictionarySegments (siehe Weekly Präsentation)
     - Hyrise-interne Datenstruktur muss angepasst werden
