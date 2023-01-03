@@ -1,46 +1,4 @@
-## Protokoll Weekly 02.01.2023
 
-### Agenda
-
-- Benchmarks
-    - io_uring Messergebnisse
-    - Setup on Server
-    - Async Messungen
-    - True Random Indices
-- Exercise: Dictionary Implementierung
-- CI
-- Midterm Presentation
-
-### Benchmarks
-
-- io_uring
-    - Resultate wirken nicht realistisch
-    - Wie kann dieses Ergebnis mit einem Thread ergeben?
-    - Vergleich mit FIO?
-- Setup on Server
-    - keine Limitierung der CPUs nötig; **aber es ist valide genau eine CPU für die MicroBenchmarks zu nutzen**
-        - durch explizite Einschränkung mit NumaCTL kann verhindert werden, dass Threads auf anderen Nodes gespawnt werden
-        - aber eher unwahrscheinlich
-    - Einschränkung von Page Cache ist interessant
-- Async Messungen
-    - "Wie sinnvoll ist es auf die Beendigung von async Reading-Ops?"
-    - Marcel: **Möchte wissen, wie io_uring im Detail funktioniert, um zu wissen, ob vergleichbar.**
-- True Random Indices
-    - weniger Elemente sequentiell lesen
-
-### Exercise: Dictionary Implementierung
-
-- Vorstellung DictionarySegments (siehe Weekly Präsentation)
-    - Hyrise-interne Datenstruktur muss angepasst werden
-- **Wie mappt man Files auf Segmente?**
-- Meta-Daten sollten am Anfang der Datei gespeichert werden
-    - evtl. andere Datei für Meta-Daten
-
-### Stefans weitere detaillierte technische Kommentare nachdem das Meetingzeit schon lange vorbei war
-
-- Fixed Size pro Metainformation
-    - in Präsi reinbringen
-- **Wie soll die Datei technisch aussehen?**
 
 ## Protokoll Weekly 1.11.22
 
@@ -335,3 +293,47 @@ Aufgabe:
 - Chunk auf Festplatte dumpen, unencoded
 - Chunk wieder laden
 - Überlegungen zu Dateiformat usw. anstellen
+
+## Protokoll Weekly 02.01.2023
+
+### Agenda
+
+- Benchmarks
+    - io_uring Messergebnisse
+    - Setup on Server
+    - Async Messungen
+    - True Random Indices
+- Exercise: Dictionary Implementierung
+- CI
+- Midterm Presentation
+
+### Benchmarks
+
+- io_uring
+    - Resultate wirken nicht realistisch
+    - Wie kann dieses Ergebnis mit einem Thread ergeben?
+    - Vergleich mit FIO?
+- Setup on Server
+    - keine Limitierung der CPUs nötig; **aber es ist valide genau eine CPU für die MicroBenchmarks zu nutzen**
+        - durch explizite Einschränkung mit NumaCTL kann verhindert werden, dass Threads auf anderen Nodes gespawnt werden
+        - aber eher unwahrscheinlich
+    - Einschränkung von Page Cache ist interessant
+- Async Messungen
+    - "Wie sinnvoll ist es auf die Beendigung von async Reading-Ops?"
+    - Marcel: **Möchte wissen, wie io_uring im Detail funktioniert, um zu wissen, ob vergleichbar.**
+- True Random Indices
+    - weniger Elemente sequentiell lesen
+
+### Exercise: Dictionary Implementierung
+
+- Vorstellung DictionarySegments (siehe Weekly Präsentation)
+    - Hyrise-interne Datenstruktur muss angepasst werden
+- **Wie mappt man Files auf Segmente?**
+- Meta-Daten sollten am Anfang der Datei gespeichert werden
+    - evtl. andere Datei für Meta-Daten
+
+### Stefans weitere detaillierte technische Kommentare nachdem das Meetingzeit schon lange vorbei war
+
+- Fixed Size pro Metainformation
+    - in Präsi reinbringen
+- **Wie soll die Datei technisch aussehen?**
