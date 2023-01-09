@@ -337,3 +337,60 @@ Aufgabe:
 - Fixed Size pro Metainformation
     - in Präsi reinbringen
 - **Wie soll die Datei technisch aussehen?**
+
+## Protokoll Weekly 09.01.2023
+
+### Was wurde so getan
+- Diverse quick fixes für die Benchmarks
+
+### Thread Ausführung mit Flag
+- Threads werden nun vor Beginn der Zeitmessung gespawnt, fangen an zu arbeiten sobald Flag gesetzt wird
+- Stefan merkt an, dass die Threads ggf. wegen schlechten Scheduling sehr unterschiedlich lange laufen
+  - Ergebnisse abwarten
+  - Work Stealing könnte hier helfen
+
+### Benchmark-Visualisierungen und dazugehörige Fragen
+- Threaded AIO skaliert nur wenn mehrere FDs verwendet werden
+- Für PREAD sollen zukünftig auch mehrere FDs verwendet werden um Blocking zu vermeiden
+- IO_URING funktioniert noch nicht richtig
+- FIO-Performance deutlich schlechter als durch IO
+  - Überprüfen von welchem Device gelesen wird, vermutlich nicht auf RAID
+- Realistische RAID-Performance: 11 GB/s
+  - Unsere Ergebnisse teilweise erheblich besser
+  - Bits statt Byte?
+- ToDo: Riesige Datei benchmarken um Caching zu verhindern
+  - >100GB
+  - Sicherer als Page Cache Limitierung
+- Verständnis von Random Access von Fio potentiell anders
+- Warum sinkt MMap()-Performance bei mehr als 16 Threads
+  - Threading Overhead?
+    - Thread-Erstellung aus Messzeit auslagern
+  - Internes Locking?
+  - Ggf. Timestamps der Threads mitschreiben um zu sehen wie stark sie Überlappen
+- Bei UMap() werden derzeit keine Flags gesetzt
+  - Impact sollte nicht zu groß sein
+
+### Midterm
+- MMap() soll von Anfang an als angemessenster Ansatz präsentiert werden
+  - Geringe Codekomplexität
+  - Benutzt Posix unter der Haube => Mac- und Linux-Support
+- Kehrseiten sollen auch beleuchtet werden
+- Vergleich mit anderen Methoden
+  - Martin: MMap() als Enabler
+  - Nicht zu sehr in Fragen verstricken
+  - Zuschauende nicht erschlagen, Informationen vorsichtig herausgeben
+
+### Planung
+- Donnerstag Benchmark Freeze, Freitag Folien
+- Folien sollten bestenfalls vor 15 Uhr abgeschickt werden
+- Folien auch als PDF schicken
+- Setting nach unseren Vorlieben, aber besser stehend
+- Zoom
+
+### Fragen
+- Keine weiteren IO-Methoden benchmarken
+  - Postgres verwendet z.B. kein DIRECT_IO
+- CPU Scaling Warning vermutlich nicht gravierend
+- Vermutlich kein großer Unterschied zwischen CPU- und Realtime
+  - Außer IO nicht in CPU-Time
+  - Besser Realtime verwenden
