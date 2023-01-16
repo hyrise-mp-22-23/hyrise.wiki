@@ -394,3 +394,53 @@ Aufgabe:
 - Vermutlich kein großer Unterschied zwischen CPU- und Realtime
   - Außer IO nicht in CPU-Time
   - Besser Realtime verwenden
+
+## Midterm Protokoll 16.01.2023
+
+Frage: Leis ist ja sehr dagegen, wieso wir nicht?
+
+Use-Case ist anders: Für deren Umbra SSD Approach ist das valide, für Hyrise brauchen wir nicht?!
+
+Frage: Benchmark von Leis, nach Zeit, laufen unsere Benchmarks nach der Zeit?
+TODO: Unbedingt gucken, was passiert wenn Page Cache vollgelaufen ist.
+
+Antwort von Niklas:
+Metadaten dauerhaft im Speicher halten —> also nur Vektoren auf Disk schreiben. Nachteil von Spans —> keine Ownerships , im Gegensatz zu Vektoren. Vektoren allozieren und deallozieren Speicher.
+
+Daniel Konzeptfrage: Wegschreiben von Chunks anstatt Segments? Antwort von uns: Maximum von Filedescriptoren, aber noch offene Fragen bezüglich der Granularität.
+
+Können wir es uns erlauben, die Metadaten nicht im Speicher behalten? Martin: Antwort Metafiles müssen persistent werden! Frage ist nur welches Format?
+
+Frage: Filesystem vs. Blockdevices? Abwägung
+
+Frage: Typische Chunkgröße in Hyrise? Antwort: Abhängig von Tabellengräße
+
+Frage: Persistenz erwähnt, geht es um „Sind Daten nach Ausschalten noch da?“ oder nur während Ausführung. Antwort: „Hybrides Ziel“
+
+Frage: Madvise verwendet? Antwort: Ja, haben wir, allerdings keine Evaluierungen gegenseitig.
+
+Frage: Während der Ausführung (Query Execution) was muss bedacht werden? Antwort: Drauf achten, welche Chunks wann geliest werden?
+
+Frage: Wie ist das Feld der Forschung hier gerade, welche SSDs verwenden wir genau? Genaue Zahlen? Antwort: Gibt eine deutlich langsamere noch auf Koro?
+
+Frage: Related Work Übersicht zum Thema?. Antwort: Umbra setzt auf SSDs. Oft nutzen Leute MMap auch zum Schreiben.
+
+
+Zu unseren Fragen auf der Slide:
+Antwort: Werden niemals einen Chunk komplett lesen?  
+
+Antwort: Mehr Zwischenschritte bei höherer Threadzahl (z.B. 24). Allgemeiner Typ zum Set-Up: Thread validity, was kann grenzwertig sein für meinen Benchmark? Liste mal durchgehen und unsere Benchmarks checken.
+
+Frage: Wie groß ist ein TPCH Chunk size? Assumption: Datei selbst ist wahrscheinlich kleiner. Größe unserer Benchmarks ist jedoch valide, da wir chunks zusammefassen müssen.
+
+Schritt vielleicht zu raw-block device? 
+
+Ab welcher Dateigröße ist es sinnvoll einen Thread aufzumachen?
+
+Boost bietet auch einiges in Funktionalität an, evaluieren?
+
+
+Lösung der Implementierung nicht abhängig von Zeitaufwand.
+
+Kommentar zu Slide 9:
+Frage: Klarstellung von Tiering und so weiter. Besser: „Datenplatzierung“. 
