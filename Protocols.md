@@ -449,27 +449,36 @@ Frage: Klarstellung von Tiering und so weiter. Besser: „Datenplatzierung“.
 
 Wir werden niemals so viele Threads auf 1GB schicken. Realistischere Benchmarks:
 TODO: Run Benchmarks mit 100GB
+
 FRAGE: Können wir sicherstellen, dass ein langsamer Thread nicht den Throughput runter reißt?
 —> TODO: Timestamp von jedem Thread, wenn er fertig ist. Keine Visualisierung, nur roh einfach mal gucken / zur Prüfung
+
 Frage: Inwiefern sind unsere Benchmarks denn wirklich geeignet Hyrise Contest abzubilden.
 Antwort: Warten wir ab, sehen wir am Ende.
 Gegen Segmente abweichen, da zu viel maps (kernel-basierte Grenze)
+
 Use-Case für MP: Nicht optimales Tiering sondern Persistent (um jeden Preis?)
+
 Schnell Daten laden können, „teilweise / schrittweise Persistenz”
+
 Frage: Wohin mit den Metadaten?
 Antwort: Klar, auf der Disk wegen Möglichkeit eines Neustarts.
 „Benchmark getriebene Read-only persistence”
+
 Frage: Block-device vs. File-system
 Antwort: File-system
 Fokus auf 100GB + Thread-Bearbeitungszeit-Statistik + Thread-Anzahl (24,36) und dann volle Fahrt in Hyrise.
+
 Frage: „Bleibt MMAP?”
 Antwort: „Ja, das ist quasi als Untersuchungsobjekt” Im Report auch „nicht objektive” Sachen heranziehen, „Implementierungsaufwand” / „Erfahrungswerte”.
+
 Forschungsfrage: „Ist MMAP ein geeignetes Tool für unseren Use-Case?”
-Hyrise
+
+### Hyrise
 Weitere Datenstrukturen werden in Chunks verwendet. Welche Datenstrukturen gibt es noch?
 Required:
-Segments
-Brüning statistics
-Sorted by
-Is mutable (sollte true sein, sowieso implizit)
+* Segments
+* Brüning statistics
+* Sorted by
+* Is mutable (sollte true sein, sowieso implizit)
 Fokus auf Dict Seg, da immutable und ValueSegments nicht trivial sind.
