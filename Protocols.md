@@ -482,3 +482,48 @@ Required:
 * Sorted by
 * Is mutable (sollte true sein, sowieso implizit)
 Fokus auf Dict Seg, da immutable und ValueSegments nicht trivial sind.
+
+## Protokoll 23.01.2023
+
+### Read / Write Problematik
+
+- Vorstellung: Read / Write kann auf 100 GB gesetzt werden
+  - Problem: Read / Write sind limitiert auf 2^32 / 2 (~2,1 Mrd.)
+  - Lösung: Iteratives Read / Write
+- Iteratives Lesen der Blocksize
+  - Falls nicht Menge der Bytes zurückgegeben wird, nochmal lesen
+  --> Common Problem
+  - es ist fast egal, wie groß die Blocksize ist (1 MB ... 1 GB)
+
+### CGroups (Ansatz: Limitierung Page Cache)
+
+- Grundsätzlich: Page Cache kann immer größer werden
+- Es ist nicht ganz sicher, was passiert, wenn Hauptspeicher limitiert wird.
+  - Welchen Effekt hat das für den Page Cache?
+  --> Wird überhaupt der Page Cache limitiert?
+- Empfehlung Blog Post: https://www.thomas-krenn.com/en/wiki/Linux_Page_Cache_Basics
+
+### Threat Timing 
+
+- immer nach Start & vor dem `join()` messen
+
+### File Format
+
+- Ist der Row Count fixed pro Chunk?
+  - Chunk hat bis zu ~65k Einträge
+  - kann aber auch weniger haben
+- `ColumnCount` kann rausgelassen werden
+  - Bezug dieser Info aus Segments
+- Es fehlt Tabellenschema Infos.
+  - kann in `storage.json` gespeichert werden.
+
+### Storage Manager Modes
+
+- Sind Modi (DRAM-resident vs. MMaped) global?
+  - Ja
+- DRAM-resident: Ist DB File Startpunkt dafür und Daten werden davon geladen?
+  - Ja
+- Warum sollte man mmap nutzen für das pure "Laden" von Daten?
+  - Keine Ahnung - wurde gedodged
+
+--> Diskussion über Aufgaben-Dok im nächsten Weekly!
