@@ -527,3 +527,92 @@ Fokus auf Dict Seg, da immutable und ValueSegments nicht trivial sind.
   - Keine Ahnung - wurde gedodged
 
 --> Diskussion über Aufgaben-Dok im nächsten Weekly!
+
+## Protokoll Weekly 30.01.23
+
+Themen: 
+
+1. FIO 100GB update
+2. File Format Implementierungsupdate
+
+### 1. FIO
+
+- peak by 24 threads in unserer Implementierung
+- mmap skaliert gut
+- BITTE START UND ENDE VON DEN THREADED BENCHMAKRS CHECKEN! (Timestamps loggen)
+    - Wie viele Iterations machen wir pro Run?
+    - Problem:
+        - **Zahlen sind wieder sehr hoch in unseren Implementierungen 120GB/s m**
+        - Vermutung: Clear caches wurde evtl nicht gemacht - Nachschauen welche Zahlen wir bei der Zwischenpräsi hatten
+        - Wieso FIO auf einmal langsamer?
+        - Warum mmap bei FIO auf einmal am besten?
+        - Feedback
+            - Überhaupt mal die Ergebnisse verifizieren wäre wünschenswert
+            - Zeil Grundlegende Aussage, wie schnell wir von der Platte lesen können
+            - Weniger prio random, eher sequentiell
+            - Idee: Evtl mal ohne Google Benchmark probieren
+
+### 2. File Format
+
+- update zu entfernten werten und chunk und segment header infos
+- Idee Martin:
+    - Das als Test schreiben, um das zu verifizieren, ob das gut klappt. Da kann man dann die chunk size usw variieren
+- CompressedVectorType ID weiter nach vorne im Segment ziehen, da wir ja auch andere als Dictionary Segments unterstützen können
+    - **************************************Muss am Anfang des Segments stehen!**************************************
+- Was passiert, wenn wir mehrere Dateien für eine Tabelle haben? Müssen wir da noch was dazu speichern?
+    - Storage.json meinte Tobias
+- Martin unterstreicht: Schnell in Hyrise umziehen, um das mit evtl mit TPC-H laufen zu lassen
+- **Engineering Task:**
+    - Wo das alles hinpacken?
+        - Vortragen, wo wir das hinpacken könnten
+        - Wirklich alles in Storage manager?
+        - Alles in die segmente?
+
+Feedback:
+
+- pseudocode für überblick, wenn mal was nicht funktioniert
+- Assignment ins Github Board für wer welches Issue bearbeitet
+
+Fragen:
+
+- Wie lesen wir die Benchmark Dateien von TPC-H ein? Nehmen wir .csv und bauen dafür einen loader? Oder in binary files?
+    - Wie sichergehen, dass Daten abgelegt werden? Wann werden die Daten eingelesen?
+    - Database Storage dem Storage manager übergeben und dann wird da so viel ausgelsen wie möglich?
+        - Stichwort: TPCH Table Generator
+
+### Feedback und Paper
+
+Setup Beschreibung für die Benchmarks da rein packen
+
+→ Idee: Overleaf schonmal starten und setup dort beschreiben
+
+**Benchmark Setup als Punkt**
+
+**Related work**
+
+- andere nutzen mmap
+- wir haben primär read workload
+    - haben keine transaktionsschwierigkeiten nicht
+- mmap paper kommen da rein
+
+Mit eingeschränktem workload, der so und so aussieht schauen experimentel, wie gut es funktioneirt
+
+**Technischer Bericht geht auch! → aber sollte schon gut nahe am Paper sein, nicht larifari. Trotzdem gute Argumentation** 
+
+→ Wir geben Gliederung vor und sie geben feedback dazu und passen an
+
+### TODO bis nächste Woche
+
+- Ideen sammeln für wo das in Hyrise reinpasst → Präsentieren (2 Personen)
+    - Wo findet der mmap call statt?
+- File Format: Alle Chunks auslesen können, danach weg vom Playground
+- Memcpy nicht mehr nutzen, span einführen → mmap nutzen
+- Wie dicts mit span implementieren (1 Person)
+    - Angepasste Segmente nutzen oder kopieren und umbauen
+- Benchmarks
+    - 1GB read sequential
+    - Thread timing
+    - neueste changes mit cache clearing rein
+- Hyrise Tabelle in unser Format automatisiert bringen
+    - Unser File Format
+- Paper Outline und Story draften und vorstellen
