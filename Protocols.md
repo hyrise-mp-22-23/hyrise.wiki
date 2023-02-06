@@ -616,3 +616,46 @@ Mit eingeschränktem workload, der so und so aussieht schauen experimentel, wie 
 - Hyrise Tabelle in unser Format automatisiert bringen
     - Unser File Format
 - Paper Outline und Story draften und vorstellen
+
+## Protokoll Weekly 06.02.23
+
+- Progress
+    - Mehrere Chunks können jetzt gelesen und geschrieben wereden
+    - Benchmark Thread Start und Entzeitpunkte wurden gemessen
+        - Zeitpunkte sehr ähnlich verteilt, es gibt aber Außreißer
+        - V.a. bei 64 Threads große Varianz
+        - Betreuer nicht überrascht über Varianz
+    - Architecture
+        - Verschiedene Dict Typen benutzen, vektor und span?
+            - Erstmal ja
+        - Was passiert wenn Segment während des Persistierens zugegriffen wird
+            - Erstmal durch atomaren Tausch ausschließen
+        - Der Chunk muss nicht mit Binärcode umgehen können
+            - Evtl. könnte der SM die Segmente auf der MMAP konstruieren
+            - Danach braucht der SM keine Referenzen auf seine Segmente, Hierarchie beibehalten
+        - Ownership der Maps verbleibt im Storage Manager
+        - Ist MMAP ein Buffer Manager oder ein Allokator / eine Memory Ressource
+        - Wie sollen die Mappings im StorageManager verwaltet werden?
+            - Maps, Buffer Pool
+            - Anforderungen an den StorageManager müssen dringend zu Papier gebracht werden
+            - DRAM or not DRAM
+        - Chunk direkt persistieren?
+            - Für Martin aktuell okay
+            - Sicherste Methode
+            - Performance vermutlich schlechter, allerdings gerade nicht wichtig
+        - Mapping pro Map oder pro Chunk
+            - Mmap limit unklar, wenn 65’000 Stimmt dann geht per Chunk nicht
+    - Paper Outline
+        - Zwei konkurrierende Ansätze
+        - Fraglich ob wir weit genug kommen für  unsere Ansätze
+        - Focus: Mehr auf larger then memory als auf IO methoden
+        - Vorsichtig mit dem Persitenezbegriff
+        - Überprüfung von Pavlos Paper
+        - Neue Drafts diese Woche
+    - Next Steps
+        - Implementierung und SM-Anforderungen blocken sich nicht
+        - Anforderungen bis morgen Abend bestenfalls
+        - Implememnierung sofort beginnen
+        - Parallel arbeiten
+        - nlohmann json
+        - Langsam Dinge aus dem Playground rüberziehen
