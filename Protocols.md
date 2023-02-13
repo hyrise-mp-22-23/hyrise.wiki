@@ -659,3 +659,41 @@ Mit eingeschränktem workload, der so und so aussieht schauen experimentel, wie 
         - Parallel arbeiten
         - nlohmann json
         - Langsam Dinge aus dem Playground rüberziehen
+
+## Protokoll Weekly 13.02.23
+
+- Progress
+  - Viel erreicht, aber alles noch nicht zusammengemergt
+
+- Benchmarks
+  - Thread-Laufzeitdifferenzen können jetzt automatisiert berechnet werden
+  - Nochmal Benchmarks mit 100GB durchführen
+  - Stefan mahnt zu genaueren Messungen fürs Paper
+    - Threads laufen z.B. den Großteil der Zeit nicht gleichzeitig
+    - Workstealing einbauen oder Bandbreite beobachten
+    - Machbar aber es sollte überprüft werden ob es den Aufwand wert ist (Fokus liegt ja auf Hyrise)
+
+- Storage.json
+  - StorageManager::update_json() wurde implementiert
+  - Unterstützt add_table(), drop_table() und write_chunk_to_disk()
+  - Problem: Chunks werden bei Finalisierung geschrieben, sind zu diesem Zeitpunkt aber oft noch nicht im StorageManager eingecheckt
+    - Daten für die Json fehlen
+    - Chunks wissen wenig Metadaten
+  - Martin: Chunks ohne Tabelle schreiben ergibt keinen Sinn, wenn das derzeit passiert muss es geändert werden
+    - Bei den Benchmarks entstehen viele temporäre Tabellen die nicht geschrieben werden sollen
+    - Chunk.finalize() soll nur geschrieben werden wenn auch im StorageManager eingecheckt
+    - Chunks sollen weiterhin möglichst wenig wissen
+      - Ggf. Schreibmethoden doch im Table oder StorageManager einbauen
+    
+- StorageManager-Interface
+  - Wichtig zu wissen ob Chunk in DRAM oder auf Disk
+    - Disk-Typen später differenzieren kein großer Aufwand
+  - Unmapping sollte im Destruktor stattfinden
+    - unique_ptr
+
+- Zweites Meeting
+  - Remote, Freitag 9:30 voraussichtlich
+
+- Nächste Schritte
+  - Bester Unittest ist TPC-H
+  - Möglichst schnell dahinprügeln
