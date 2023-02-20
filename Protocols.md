@@ -697,3 +697,61 @@ Mit eingeschränktem workload, der so und so aussieht schauen experimentel, wie 
 - Nächste Schritte
   - Bester Unittest ist TPC-H
   - Möglichst schnell dahinprügeln
+
+
+
+Treffen: 17.02.2023
+
+### Thema: Storage Manager Interface
+
+Moderator: Sandro
+
+Protokoll: Theresa
+
+### 1. Requirements
+
+- Persist on which kind of disk a chunk is persisted
+- To each chunk, store whether it is stored on disc or RAM
+- After a chunk is finalized, replace its segments with SpanSegments
+- Deleted Tables:
+    - Unmap storage
+    - Remove references from storage manager
+- Map-Only for persisted chunks
+
+### 2. Memory Regions
+
+- How to unmap?
+    - Memory Region
+- Diskussion:
+    - Marcel:
+        - Von gemappter Memory Region Information speichern → welche Segmente Teile dieses AddressBereiches nutzen? Zu klärender Punkt. Das könnte mit MemoryRegionObjekt gespeichert werden als Statistik.
+        - Mit Mmap müssen wir uns nicht um Laden/Schreiben von einzelnen Bereichen kümmern → MemoryRegion müsste sich nur um `mmap` und `unmap` kümmern.
+    - Martin:
+        - Könnte MemoryRegion auch DRAM Allokation handeln?
+        - Vllt MemoryRegion umbennen → `SegmentResourceManager` → Komplette Allokation handeln?
+        - Github Diskussion
+        - Resource die Zuordnung wo liegen Segmente für alle regelt
+    - Marcel:
+        - Idee von `MemoryRegion` als Name: gerade haben wir managed `MemoryRegion`, für potentielle zukünftige Implementierungen (BufferPool) andere MemoryRegions, die wir selbst verwalten. Würde Speicherpointer etc. halten.
+    - Martin:
+        - Nicht zu viel Boilerplate → die zukünftig genutzt werden. Jetzt leichtgewichtig bleiben (20 Zeilen) um schnell vorwärts zu kommen. (Nicht langfristig planen und in kurzfristiger Arbeit einschränken.)
+    - Marcel:
+        - Speicherort→ Enum in Segmenttype speichern
+    - Martin:
+        - Muss nur einen Punkt locken im Segment statt großer Map, Statistiken etc. führen für Performancereasons. Im Segment → SingleSourceOfTruth
+    - Theresa: Speicherverwaltung StorageMaanger
+    - Marcel: Refernce Counting
+    - Martin: Gerade ist das über SharedPointer gelöst → ReferenceCounting per Hand nicht machen.
+    - Sandro: Was übernimmt StorageManager?
+        - Hält: Liste von MemoryRegions, orchestriert leichter Zugang zu wo liegen Segmente → Interface nach außen → müssen nicht wissen wie Regions aussehen, FileHandling
+    - Fazit:
+        - MemoryRegion → Handle Memory
+        - Discussion (Github-Feature) für MemoryLoctionStatistics → for future work
+        - ReferenceCounting über SharedPointer handlen?
+        - Nice To Have Feature: Wo liegt welches Segment → jetzt erstmal nicht machen.
+            - Speicherort von Segment in Segment als Enum (Discussion: Statistik)
+            - Stefan: Eig. lieber weglassen, weil wir es nicht brauchen und Implementierung easy ist
+
+### 3. Open Discussion
+
+- Marcel: Termonologie vereinheitlichen: MemoryRegion, AdressSpace, Map
