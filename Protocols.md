@@ -755,3 +755,42 @@ Protokoll: Theresa
 ### 3. Open Discussion
 
 - Marcel: Termonologie vereinheitlichen: MemoryRegion, AdressSpace, Map
+
+## Treffen: 17.02.2023
+
+Bitpacking geht vmtl nicht
+Nachfrage, wie lesen wir die Datentypen der Spalten aus
+Vector bzgl der DictionarySegments - kommt der raus? DictionarySpan fliegt raus und könnte DictionaryData werden
+
+Wer verwaltet den Speicher des Dictionary Segments?
+DictionaryEncoder als Vorschlag von Martin
+→ Hört sich besser an
+Oder sollte das Dictionary das machen?
+Vectoren sollen aus den Segmenten rausfliegen
+
+Bzgl Zeitplan
+Sieht gut aus
+Hook für finalize und Big Table support ist harte dependency
+TPC-H 100 schauen, obs in-memory durchläuft (eine Person fest, schauen, wann es crasht)
+TPC-H 1000 failt momentan wegen Statistiken
+schauen, ob Histogramme sequentiell erstell werden können
+
+Wie schreiben wir die Daten auf disk?
+nicht mmap, wegen nicht sicherheit, wann write stattfindet
+system call write way to go
+kann man später noch flexibel ändern
+
+Grafik ist zu abstrakt
+chunk is zuständig, die segmente mit span segments austauscht
+chunk gibt std:span an segment manager und erhält dann neuen pointer, mit dem er å bei sich austauscht
+chunk würde dafür ref auf storage manager benötigen
+hat er bei default schon, weil StorageManager singleton ist
+Teilt man sich memory mapped region oder kapselt sie das interface nur und gibt es eine region pro table?
+Thema Abstraktionsgrad der Memory Region ist gut
+Wie verwaltet der SM die MappedRegions?
+Doch erstmal alles im Storage Manager machen?
+Stefan gibt ein approve
+Im storage manager hat man files, im chunk die vektoren
+dict segments pfeil direkt als funktion machen replace_dict_segments() und unten nur der return type
+nähere gedanken über create_span_dict_segments call machen
+
