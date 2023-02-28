@@ -794,3 +794,65 @@ Im storage manager hat man files, im chunk die vektoren
 dict segments pfeil direkt als funktion machen replace_dict_segments() und unten nur der return type
 nähere gedanken über create_span_dict_segments call machen
 
+## Treffen 28.02.2023
+
+### "Stand Up"-Teil
+
+- Martin: mehr aktiver anpingen
+
+#### TPCH Ergebnisse
+
+- Vergleich Hyrise Master <-> unser Stand
+- schlechtere Ergebnisse mit Cache Reset --> Ist das valide?
+    - Daten werden parallel zu den Queries geladen
+    - Idee: Warmup Run nutzen, um zu erkennen, wann Daten geladen sind
+- Welche Benchmarks sollten ausgeführt werden?
+    - TPCH (weitere?)
+- How to get SF 1000 running?
+    - eher auf SF 100 gehen --> dafür Page Cache mit CGroups limitieren, um selben Effekt zu erkennen
+    - andere Researchfrage: Rel. größe des SF zu Page Cache? Gibt es da Unterschiede?
+- Welche Scalefaktoren? 
+    - SF > 10 (**go for 100**)
+    - "keine DB läuft auf einem Thread"
+    - immer für mehrere Threads gehen
+- Wie viele Clients und Cores?
+    - 2 Setups: Single Threaded mit n Clients + Multi-Threaded mit n Clients
+    - Wie hat Ben das gemacht?
+
+#### storage.json
+
+- Setup sieht gut aus
+- default Pfad für storage.json (kein DRAM-only mode)
+- Problem: im Moment `table_persist()` schreibt und mapped
+    - ändern, so dass schreiben und mappen unterschiedlich ist
+    - "trennen"
+
+#### 100 GB Benchmarks
+
+- Problem des Cache Clearings gelöst, durch nicht "wiederverwenden" von Dateien
+
+### End Presentation Content Präsentation
+
+- Format: 30 min, am Lehrstuhl (theoretisch öffentlich, aber eigentlich nur EPIC Studis)
+
+- "Further Work" umbennen zu "Related Work"
+- SF anpassen an Maximum, das erreicht wird
+- Viktor Leis Kritik an mmap erwähnen?
+    - Keine hohe Priorisierung
+    - wenn erwähnt, dann zusammen mit den Gründen, warum die Kritik keine große Rolle spielt (lesender Zugriff, sequentieller Zugriff, ...)
+- Engineering sehr großer Teil
+    - solte nicht unerwähnt bleiben, aber muss zur Story passen
+- Was sollte Konsequenzen / Evaluierung / Diskussion sein?
+    - Diskussion der IO Methoden
+    - "Welche Konsequenzen hätte es eine andere IO Methode zu nutzen?"
+        - "eingeschränkter Workload geht mit Performance-Senkung von X % einher" 
+        - Machbarkeit des Projektes hervorheben
+    - Evaluierung: TPCH Ergebnissse
+    - aktuell: Opener mit Ergebnisplot (Ergebnis von TPCH 1000)
+    - --> Standard Paper Format
+- grobe Struktur:
+    1. Ziel
+    2. Recap
+    3. Experimentelle Evaluierung
+    4. Wie gemacht?
+    5. Next Steps
