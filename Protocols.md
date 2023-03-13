@@ -856,3 +856,39 @@ nähere gedanken über create_span_dict_segments call machen
     3. Experimentelle Evaluierung
     4. Wie gemacht?
     5. Next Steps
+
+
+## Weekly 6.3
+
+- TPC-H Benchmark
+    - Kein Padding mehr nötig
+    - PR zum Reviewen von den Betreuenden wird gestellt
+    - Ansätze fürs Benchmarken
+        - Benchmarks sind nur durchgelaufen, weil **CGROUPS nicht funktioniert**
+        - Prozess wird gekillt weil out of memory
+            - Ansatz: Timer für Warm up und dann CGroups setzen, aber funktioniert bei uns scheinbar nicht
+            - Idee: Testen, ob bin files vorhanden sind
+            - Nachfrage Cores: Wie GB Verwendung von Cores lesen (CGroups) → sollte sich eig auf Prozess beziehen
+        - Wollen physischen Speicher limitieren
+        - Ziel: CGroups zum laufen kriegen
+- Cold Start
+    - Problem mit mvcc_data
+        - Die Dateien beim Laden erstellen
+        - Asserten, dass die Dateien nicht modifiziert wurden
+    - So wenig wie möglich in die Storage Json schreiben
+        - ist aber noch alles ok
+    - Filename mapping ist kritisch, da Tabellen Namen sich auch ändern können → s. Postgres
+        - Postgres hat directory, welches self contained ist
+    - TODO Directory structure für unsere Lösung
+    - Diskussionen im PR
+- 100 GB Benchmarks
+    - Müssen wir bei 10GB in batches schreiben?
+    - PREAD skaliert bei 10GB garnicht
+    - Warum nur zwei Methoden?
+    - Haben wir unsere Ergebnisse mit den SSD Spezifikationen verglichen?
+    - FIO mit 8 GBs
+- Präsentation
+    - 30min Präsentation
+    - 15min diskussion
+    - Donnerstag Abend + Freitag morgen ersten Entwurf schicken
+- Weekly noch nach der final Präsi
