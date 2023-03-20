@@ -892,3 +892,36 @@ nähere gedanken über create_span_dict_segments call machen
     - 15min diskussion
     - Donnerstag Abend + Freitag morgen ersten Entwurf schicken
 - Weekly noch nach der final Präsi
+
+
+## Weekly 20.03.
+
+## Präsentation
+- Marcel: Welche Stellen wollen wir uns noch anschauen? Welche Inhalte sollen noch im Report landen?
+- Martin: Was dauert 2/5 Sekunden im ColdStart? Aufschlüsselung in wie lang -> Mapping/Query Time etc., evtl. Stacked Bar Chart, Intuition Mmap ist kostenlos
+- Martin: Wieso 6GB -> Pagefaults reinzeichnen 
+- Martin: Dictionary Encoding: 10GB Raw Daten -> 10,5GB Dictionary In Memory? Wie viel Speicherplatz verbrauchen wir für .bin?
+- Stefan: 12er -> Ein Ausreißer -> Disjunkte Mengen in PageCache, drum herum einmal messen
+- Martin: Wieso bei 20GB so viel langsamer? Marcel: Profiling
+- Measure:
+	- Mmap-based ohne Cgroup - single-client, single-threaded, wenn das deutlich unter < 40000 Latency -> Cgroups / Cgroup Script
+     -  Hyrise Master etc.
+- Generell erstmal alles noch mal exakter Messen.
+- Graphen bei Latency 0 starten lassen
+- Neues Benchmark statt: Cores = 2x Client -> Fix 48 Cores, increase Clients
+- Realistic Scenario: Does mmap have overhead?
+- Schnellstmögliche Latency -> 35sec auf schnellstem Master. -> Hyrise Master zu langsam
+- How To IO-Methoden einbringen?
+	- Komplett in Background
+	- Zweiteilige Evaluierung -> Aspekte aufgreifen 
+
+- Report -> Lessons Learnt -> Benchmarking etc. PRead, Threading etc.
+- Differing relative memory peaks
+	- Verschiedene Ausführungstrategien zwischen 1GB und 10GB? Können da ungünstige Dinge rauskommen?
+
+- Sauberes Larger Than Memory -> 5 GB von MMAP geschenkt
+- Fokus worauf:
+	- Integration Tests eher als Unit Tests (Flags, die weitergegeben werden etc., python integration tests mit pexpect wie z.B. hyrise server test)
+	- Reproduzierbarer Code eher als PR-Ready
+- Noch eine Iteration für Code -> im Verlauf der Woche, Anpingen für PR
+- Feedback auf Paper -> Ende der Woche
